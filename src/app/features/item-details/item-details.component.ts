@@ -35,6 +35,8 @@ import { ErrorModalService } from '@core/services/errorModal.service';
 import { FormsModule } from '@angular/forms';
 import { ToastService } from '@core/services/toast.service';
 import { LoadingService } from '@core/services/loading.service';
+import { ConfirmModalService } from '@app/core/services/confirmModal.service';
+import { ConfirmInterface } from '@app/core/interfaces/confirm.interface';
 
 @Component({
   selector: 'app-item-details',
@@ -63,6 +65,7 @@ export class ItemDetailsComponent implements ViewWillEnter {
   private readonly toastService = inject(ToastService);
   private readonly loadingService = inject(LoadingService);
   private readonly errorModalService = inject(ErrorModalService);
+  private readonly confirmModalService = inject(ConfirmModalService);
 
   private picker: Picker | null = null;
 
@@ -196,5 +199,17 @@ export class ItemDetailsComponent implements ViewWillEnter {
 
     await this.router.navigate(['/tabs/items']);
     void this.toastService.show('Cambios guardados correctamente', 'success');
+  }
+
+  async deleteItem() {
+    const item = this.item();
+
+    const confirmMessage: ConfirmInterface = {
+      title: 'UwU',
+      message: '8 cm',
+      type: 'info',
+    };
+
+    await this.confirmModalService.show(confirmMessage);
   }
 }
