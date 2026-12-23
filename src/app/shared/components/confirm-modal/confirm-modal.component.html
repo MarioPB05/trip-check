@@ -1,0 +1,12 @@
+<ion-header class="ion-text-center ion-padding">
+  <lucide-icon
+    [img]="iconByConfirmType[confirmData.type]"
+    size="50"
+    class="lucide-icon"
+    color="var(--icon-color)"
+  ></lucide-icon>
+</ion-header>
+<ion-content [scrollY]="false">
+  <h2>{{ confirmData.title }}</h2>
+  <p>{{ confirmData.message }}</p>
+</ion-content>
